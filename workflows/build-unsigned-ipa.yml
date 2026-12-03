@@ -4,6 +4,13 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    paths:
+      - 'EFM/**'
+      - 'EFM.xcodeproj/**'
+      - '.github/workflows/build-unsigned-ipa.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -12,27 +19,39 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build unsigned app
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build unsigned iPhone app
         run: |
+          set -euo pipefail
           xcodebuild \
             -project EFM.xcodeproj \
             -scheme EFM \
             -configuration Release \
-            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build/DerivedData \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
 
-      - name: Package unsigned IPA
+      - name: Package IPA
         run: |
+          set -euo pipefail
           APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/EFM.app"
           test -d "$APP_PATH"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist"
           mkdir -p build/Payload
-          cp -R "$APP_PATH" build/Payload/
+          ditto "$APP_PATH" build/Payload/EFM.app
           cd build
-          zip -r EFM-unsigned.ipa Payload
+          /usr/bin/zip -qry EFM-unsigned.ipa Payload
+          test -s EFM-unsigned.ipa
+          unzip -l EFM-unsigned.ipa | head -30
 
-      - name: Upload IPA
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: EFM-unsigned-ipa
+          name: EFM-unsigned-IPA
           path: build/EFM-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
