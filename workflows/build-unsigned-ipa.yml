@@ -40,13 +40,16 @@ jobs:
           set -euo pipefail
           APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/EFM.app"
           test -d "$APP_PATH"
+          EXEC_NAME=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
+          echo "CFBundleExecutable: $EXEC_NAME"
+          test -f "$APP_PATH/$EXEC_NAME"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist"
           mkdir -p build/Payload
           ditto "$APP_PATH" build/Payload/EFM.app
           cd build
           /usr/bin/zip -qry EFM-unsigned.ipa Payload
           test -s EFM-unsigned.ipa
-          unzip -l EFM-unsigned.ipa | head -30
+          unzip -l EFM-unsigned.ipa | head -35
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
