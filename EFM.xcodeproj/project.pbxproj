@@ -37,6 +37,7 @@
       children = (
         A10000000000000000000005 /* EFMApp.swift */,
         A10000000000000000000006 /* EFMTheme.swift */,
+        A1000000000000000000000B /* EFMCurriculum.swift */,
         A10000000000000000000007 /* ContentView.swift */,
         A10000000000000000000008 /* ReminderManager.swift */,
         A10000000000000000000009 /* Info.plist */,
@@ -47,16 +48,18 @@
     };
     A10000000000000000000005 /* EFMApp.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EFMApp.swift; sourceTree = "<group>"; };
     A10000000000000000000006 /* EFMTheme.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EFMTheme.swift; sourceTree = "<group>"; };
+    A1000000000000000000000B /* EFMCurriculum.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EFMCurriculum.swift; sourceTree = "<group>"; };
     A10000000000000000000007 /* ContentView.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
     A10000000000000000000008 /* ReminderManager.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderManager.swift; sourceTree = "<group>"; };
     A10000000000000000000009 /* Info.plist */ = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
     A1000000000000000000000A /* Assets.xcassets */ = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
     A10000000000000000000030 /* EFM.app */ = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EFM.app; sourceTree = BUILT_PRODUCTS_DIR; };
     A10000000000000000000040 /* Sources */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
-      A10000000000000000000041, A10000000000000000000042, A10000000000000000000043, A10000000000000000000044,
+      A10000000000000000000041, A10000000000000000000042, A10000000000000000000045, A10000000000000000000043, A10000000000000000000044,
     ); runOnlyForDeploymentPostprocessing = 0; };
     A10000000000000000000041 = { isa = PBXBuildFile; fileRef = A10000000000000000000005; };
     A10000000000000000000042 = { isa = PBXBuildFile; fileRef = A10000000000000000000006; };
+    A10000000000000000000045 = { isa = PBXBuildFile; fileRef = A1000000000000000000000B; };
     A10000000000000000000043 = { isa = PBXBuildFile; fileRef = A10000000000000000000007; };
     A10000000000000000000044 = { isa = PBXBuildFile; fileRef = A10000000000000000000008; };
     A10000000000000000000050 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
