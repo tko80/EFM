@@ -1277,7 +1277,7 @@ struct SettingsView: View {
                 Section("About EFM Academy") {
                     LabeledContent("App", value: "EFM – English For Me")
                     LabeledContent("Curriculum", value: "Basic (A1) – Advanced (C2)")
-                    LabeledContent("Version", value: "2.0")
+                    LabeledContent("Version", value: "3.0 (36 Modules)")
                 }
             }
             .navigationTitle("Settings")
